@@ -14,7 +14,7 @@ npm run dev
 
 ## Baza
 
-Wklej `supabase/migrations/0001_reports.sql` w Supabase → SQL Editor → Run.
+Wklej po kolei pliki z `supabase/migrations/` (0001, 0002) w Supabase → SQL Editor → Run.
 
 ## Zmienne środowiskowe
 
@@ -23,3 +23,11 @@ Wklej `supabase/migrations/0001_reports.sql` w Supabase → SQL Editor → Run.
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → Data API |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase → Project Settings → API Keys (publishable) |
 | `SUPABASE_SECRET_KEY` | Supabase → Project Settings → API Keys (secret) – tylko serwer |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare → Turnstile (opcjonalne, puste = bez captchy) |
+| `TURNSTILE_SECRET_KEY` | Cloudflare → Turnstile – tylko serwer |
+
+## Zgłoszenia (`/zglos`)
+
+- Pinezka z GPS, można przesunąć lub kliknąć na mapie. Czas domyślnie „teraz” (max 7 dni wstecz).
+- Opcjonalnie: zdjęcie (zmniejszane w przeglądarce do 1600 px), rodzaj jedzenia, komentarz.
+- Ochrona: captcha Turnstile + limit 5 zgłoszeń / 10 min z jednego IP (tabela `submissions`, IP hashowane).
