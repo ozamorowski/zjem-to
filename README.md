@@ -1,0 +1,25 @@
+# Zjem to
+
+Obywatelska mapa miejsc, gdzie pod blokami wyrzucane jest jedzenie (szkodzi psom, przyciąga lisy i dziki).
+
+Stack: Next.js 16 + Supabase (baza + zdjęcia) + Leaflet/OpenStreetMap, hosting Vercel.
+
+## Start lokalnie
+
+```bash
+cp .env.example .env.local   # uzupełnij klucze z Supabase
+npm install
+npm run dev
+```
+
+## Baza
+
+Wklej `supabase/migrations/0001_reports.sql` w Supabase → SQL Editor → Run.
+
+## Zmienne środowiskowe
+
+| Nazwa | Gdzie |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → Data API |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase → Project Settings → API Keys (publishable) |
+| `SUPABASE_SECRET_KEY` | Supabase → Project Settings → API Keys (secret) – tylko serwer |
