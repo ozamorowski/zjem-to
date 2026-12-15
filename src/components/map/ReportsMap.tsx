@@ -6,11 +6,12 @@ import { HeatLayer } from "leaflet.heat";
 import { useEffect, useMemo } from "react";
 import { CircleMarker, MapContainer, Popup, TileLayer, useMap } from "react-leaflet";
 import { FOOD_TYPES, formatDate, photoUrl, type Report } from "@/lib/reports";
+import { MAP_CENTER } from "@/lib/site";
+import { FlagButton } from "./FlagButton";
 
 export type MapMode = "pins" | "heat";
 export type Focus = { lat: number; lng: number; seq: number } | null;
 
-const DEFAULT_CENTER: [number, number] = [52.0, 19.0];
 
 function Heat({ reports }: { reports: Report[] }) {
   const map = useMap();
@@ -58,7 +59,7 @@ function ViewControl({ reports, focus }: { reports: Report[]; focus: Focus }) {
 
 export default function ReportsMap({ reports, mode, focus }: { reports: Report[]; mode: MapMode; focus: Focus }) {
   return (
-    <MapContainer center={DEFAULT_CENTER} zoom={6} className="h-full w-full" scrollWheelZoom>
+    <MapContainer center={MAP_CENTER} zoom={13} className="h-full w-full" scrollWheelZoom>
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -73,7 +74,8 @@ export default function ReportsMap({ reports, mode, focus }: { reports: Report[]
             radius={8}
             pathOptions={{ color: "#fff", weight: 2, fillColor: "#dc2626", fillOpacity: 0.9 }}
           >
-            <Popup>
+            {/* closeOnClick=false: inaczej klik w "Zgłoś nadużycie" zamyka dymek */}
+            <Popup closeOnClick={false}>
               <div className="flex max-w-56 flex-col gap-1 text-sm">
                 <strong>{r.food_type ? FOOD_TYPES[r.food_type] : "Jedzenie"}</strong>
                 <span className="text-zinc-500">{formatDate(r.reported_at)}</span>
@@ -84,6 +86,7 @@ export default function ReportsMap({ reports, mode, focus }: { reports: Report[]
                     <img src={photoUrl(r.photo_path)} alt="Zdjęcie zgłoszenia" className="mt-1 max-h-40 rounded" loading="lazy" />
                   </a>
                 )}
+                <FlagButton id={r.id} />
               </div>
             </Popup>
           </CircleMarker>

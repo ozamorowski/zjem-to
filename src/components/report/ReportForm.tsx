@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { COMMENT_MAX, FOOD_TYPES } from "@/lib/reports";
 import { shrinkImage } from "@/lib/image";
+import { MAP_CENTER } from "@/lib/site";
 import { Turnstile, TURNSTILE_SITE_KEY } from "./Turnstile";
 import type { LatLng } from "./PinMap";
 
@@ -13,8 +14,6 @@ const PinMap = dynamic(() => import("./PinMap"), {
   loading: () => <div className="h-72 w-full animate-pulse rounded-xl bg-zinc-200" />,
 });
 
-// Domyślny środek mapy, zanim złapiemy GPS (centrum Polski). Zmień na swoje miasto.
-const DEFAULT_CENTER: LatLng = { lat: 52.0, lng: 19.0 };
 
 function toLocalInput(d: Date) {
   const off = d.getTimezoneOffset() * 60000;
@@ -145,7 +144,7 @@ export function ReportForm() {
             📡 Moja lokalizacja
           </button>
         </div>
-        <PinMap pos={pos} center={DEFAULT_CENTER} onChange={movePin} />
+        <PinMap pos={pos} center={MAP_CENTER} onChange={movePin} />
         <p className="text-xs text-zinc-500">
           {gps === "locating" && "Szukam Twojej lokalizacji…"}
           {gps === "ok" && accuracy != null && `Lokalizacja z GPS (dokładność ~${accuracy} m). Przesuń pinezkę, jeśli trzeba.`}

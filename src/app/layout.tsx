@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import { Header } from "@/components/Header";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { IS_DEMO, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin", "latin-ext"] });
@@ -22,6 +22,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="pl" className={`${geistSans.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-zinc-50 text-zinc-900 print:bg-white">
         <div className="print:hidden">
+          {IS_DEMO && (
+            <div className="bg-amber-100 px-4 py-1.5 text-center text-xs text-amber-900">
+              <strong>Tryb demo:</strong> dane przykładowe, nowe zgłoszenia znikają po restarcie serwera.
+            </div>
+          )}
           <Header />
         </div>
         <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-6 print:max-w-none print:p-0">{children}</main>

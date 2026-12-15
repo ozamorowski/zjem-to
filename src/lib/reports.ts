@@ -65,6 +65,7 @@ export function parseNewReport(input: Record<string, unknown>, now = Date.now())
 }
 
 export function photoUrl(path: string): string {
+  if (path.startsWith("data:") || path.startsWith("http")) return path; // tryb demo
   return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/report-photos/${path}`;
 }
 

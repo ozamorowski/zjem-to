@@ -4,6 +4,21 @@ Obywatelska mapa miejsc, gdzie pod blokami wyrzucane jest jedzenie (szkodzi psom
 
 Stack: Next.js 16 + Supabase (baza + zdjęcia) + Leaflet/OpenStreetMap, hosting Vercel.
 
+## Tryb demo
+
+Bez kluczy Supabase aplikacja startuje w **trybie demo**: przykładowe zgłoszenia w pamięci, wszystko działa
+(mapa, formularz, moderacja z hasłem `demo`), ale dane znikają po restarcie. Wystarczy `npm install && npm run dev`.
+Można też tak wdrożyć na Vercel bez żadnych zmiennych.
+
+## Moderacja
+
+- Na mapie każdy może kliknąć „🚩 Zgłoś nadużycie”. 3 flagi = automatyczne ukrycie.
+- Panel `/admin` (hasło z `ADMIN_PASSWORD`): ukryj / przywróć / usuń. Oflagowane na górze.
+
+## Aplikacja mobilna
+
+Plan: `docs/native-app.md`. API: `docs/API.md`.
+
 ## Start lokalnie
 
 ```bash
@@ -14,7 +29,7 @@ npm run dev
 
 ## Baza
 
-Wklej po kolei pliki z `supabase/migrations/` (0001, 0002) w Supabase → SQL Editor → Run.
+Wklej po kolei pliki z `supabase/migrations/` (0001, 0002, 0003) w Supabase → SQL Editor → Run.
 
 ## Zmienne środowiskowe
 
@@ -23,6 +38,8 @@ Wklej po kolei pliki z `supabase/migrations/` (0001, 0002) w Supabase → SQL Ed
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → Data API |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase → Project Settings → API Keys (publishable) |
 | `SUPABASE_SECRET_KEY` | Supabase → Project Settings → API Keys (secret) – tylko serwer |
+| `ADMIN_PASSWORD` | dowolne silne hasło do `/admin` |
+| `NEXT_PUBLIC_MAP_CENTER` | środek mapy, np. `52.2297,21.0122` |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare → Turnstile (opcjonalne, puste = bez captchy) |
 | `TURNSTILE_SECRET_KEY` | Cloudflare → Turnstile – tylko serwer |
 
