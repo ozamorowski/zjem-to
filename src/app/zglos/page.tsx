@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ReportFormClient } from "@/components/report/ReportFormClient";
 
-export const metadata: Metadata = { title: "Zgłoś miejsce – Zjem to" };
+export const metadata: Metadata = { title: "Zgłoś miejsce" };
 
 export default function ReportPage() {
   return (
