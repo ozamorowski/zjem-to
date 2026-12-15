@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { MapView } from "@/components/map/MapView";
 
 export default function Home() {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5">
       <section>
         <h1 className="text-2xl font-bold">Gdzie pod blokami leży jedzenie?</h1>
         <p className="mt-2 text-zinc-600">
@@ -10,14 +11,12 @@ export default function Home() {
           razem zobaczymy, gdzie problem wraca najczęściej.
         </p>
       </section>
-      <div className="flex h-80 items-center justify-center rounded-xl border-2 border-dashed border-zinc-300 bg-white text-zinc-400">
-        Mapa zgłoszeń – wkrótce
-      </div>
+      <MapView />
       <Link
         href="/zglos"
-        className="self-center rounded-full bg-emerald-600 px-6 py-3 font-semibold text-white shadow hover:bg-emerald-700"
+        className="sticky bottom-4 z-[1001] self-center rounded-full bg-emerald-600 px-6 py-3 font-semibold text-white shadow-lg hover:bg-emerald-700"
       >
-        Zgłoś miejsce
+        + Zgłoś miejsce
       </Link>
     </div>
   );

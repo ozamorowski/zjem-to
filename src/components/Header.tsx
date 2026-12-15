@@ -2,8 +2,8 @@ import Link from "next/link";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-10 border-b border-black/10 bg-white/90 backdrop-blur">
-      <nav className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
+    <header className="sticky top-0 z-[1100] border-b border-black/10 bg-white/90 backdrop-blur">
+      <nav className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
         <Link href="/" className="text-lg font-bold text-emerald-700">
           🐕 Zjem to
         </Link>

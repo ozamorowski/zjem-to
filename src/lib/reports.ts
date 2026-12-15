@@ -63,3 +63,41 @@ export function parseNewReport(input: Record<string, unknown>, now = Date.now())
     comment: comment || null,
   };
 }
+
+export function photoUrl(path: string): string {
+  return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/report-photos/${path}`;
+}
+
+export type Hotspot = { lat: number; lng: number; count: number; last: string };
+
+/** Grupuje zgłoszenia w komórki ~50 m i zwraca najczęstsze miejsca. */
+export function hotspots(reports: Pick<Report, "lat" | "lng" | "reported_at">[], limit = 5): Hotspot[] {
+  const CELL = 0.0005; // ~55 m szerokości, ~35 m długości w Polsce
+  const cells = new Map<string, { latSum: number; lngSum: number; count: number; last: string }>();
+  for (const r of reports) {
+    const key = `${Math.round(r.lat / CELL)}:${Math.round(r.lng / CELL)}`;
+    const c = cells.get(key) ?? { latSum: 0, lngSum: 0, count: 0, last: r.reported_at };
+    c.latSum += r.lat;
+    c.lngSum += r.lng;
+    c.count += 1;
+    if (r.reported_at > c.last) c.last = r.reported_at;
+    cells.set(key, c);
+  }
+  return [...cells.values()]
+    .filter((c) => c.count > 1)
+    .sort((a, b) => b.count - a.count || b.last.localeCompare(a.last))
+    .slice(0, limit)
+    .map((c) => ({ lat: c.latSum / c.count, lng: c.lngSum / c.count, count: c.count, last: c.last }));
+}
+
+export function formatDate(iso: string): string {
+  return new Date(iso).toLocaleString("pl-PL", { dateStyle: "medium", timeStyle: "short" });
+}
+
+/** 1 zgłoszenie, 2 zgłoszenia, 5 zgłoszeń */
+export function reportsLabel(n: number): string {
+  const d = n % 10, dd = n % 100;
+  if (n === 1) return "1 zgłoszenie";
+  if (d >= 2 && d <= 4 && (dd < 12 || dd > 14)) return `${n} zgłoszenia`;
+  return `${n} zgłoszeń`;
+}

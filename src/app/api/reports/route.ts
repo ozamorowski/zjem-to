@@ -12,14 +12,24 @@ function fail(error: string, status: number) {
   return NextResponse.json({ error }, { status });
 }
 
-export async function GET() {
-  const { data, error } = await publicClient()
-    .from("reports")
-    .select("*")
-    .order("reported_at", { ascending: false })
-    .limit(1000);
-  if (error) return fail(error.message, 500);
-  return NextResponse.json(data);
+/** GET /api/reports?days=7 – zgłoszenia z ostatnich N dni (bez parametru: wszystkie, max 5000). */
+export async function GET(req: Request) {
+  const days = Number(new URL(req.url).searchParams.get("days"));
+  try {
+    let q = publicClient()
+      .from("reports")
+      .select("id, lat, lng, reported_at, food_type, comment, photo_path, created_at")
+      .order("reported_at", { ascending: false })
+      .limit(5000);
+    if (Number.isFinite(days) && days > 0)
+      q = q.gte("reported_at", new Date(Date.now() - days * 86400000).toISOString());
+    const { data, error } = await q;
+    if (error) throw error;
+    return NextResponse.json(data, { headers: { "Cache-Control": "public, s-maxage=30, stale-while-revalidate=60" } });
+  } catch (e) {
+    console.error("GET /api/reports", e);
+    return fail("Nie udało się pobrać zgłoszeń", 500);
+  }
 }
 
 export async function POST(req: Request) {
